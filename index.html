@@ -235,7 +235,7 @@ body.night .scard.tk,body.night .scard.ig{background:rgba(255,255,255,.08)}
 <body>
 
 <div id="world">
-  <img id="bgimg" src="./public/meadow/background.jpg" alt="" draggable="false">
+  <img id="bgimg" src="./meadow/background.jpg" alt="" draggable="false">
   <canvas id="water" aria-hidden="true"></canvas>
   <div id="treeL" class="tree" aria-hidden="true"></div>
   <div id="treeR" class="tree" aria-hidden="true"></div>
@@ -285,13 +285,13 @@ const DIARY = {
   // Photos are auto-detected: for a base name (mai, tiktok, instagram) the page tries
   // every folder x extension below. Drop a file in one of these folders and it appears.
   profile: {
-    folders: ['./public/profile/', './public/profil/'],
+    folders: ['./profile/', './profil/'],
     exts: ['jpg', 'jpeg', 'png', 'webp', 'avif', 'heic', 'JPG', 'JPEG', 'PNG']
   },
 
   about: {
     title: 'about <em>me</em>',   // <em> = blue italic word
-    photo: './public/profil/mai.jpg',   // tried first; otherwise auto-detects mai.* in the folders above
+    photo: './profil/mai.jpg',   // tried first; otherwise auto-detects mai.* in the folders above
     photoBase: 'mai',
     photoAlt: 'Mai',
     eyebrow: 'about',
@@ -315,17 +315,17 @@ const DIARY = {
     lead: "Matcha is a world I'm deeply drawn to. I'm open to any collaboration that lets me discover and highlight new matcha brands, and this page is my portfolio of matcha videos.",
     // Folders scanned for videos. Auto-listing works when the site is served over http;
     // when you double-click index.html, the list below is used (re-scan = ask Claude, or add a line).
-    folders: ['./public/videos/', './public/video/'],
+    folders: ['./videos/', './video/'],
     items: [
-      { src: './public/videos/creamy-matcha-latte.mp4', title: 'creamy matcha latte', desc: 'the softest, creamiest cup.' },
-      { src: './public/videos/matcha-tiramisu.mp4', title: 'matcha tiramisu', desc: 'layers of matcha and cream.' },
-      { src: './public/videos/jasmine-matcha-latte.mp4', title: 'jasmine matcha latte', desc: 'floral, light, a little different.' },
-      { src: './public/videos/matcha4.mp4', title: 'matcha #4', desc: '', optional: true },
-      { src: './public/videos/einspanner.mp4', title: 'einspänner', desc: 'cream on top, matcha underneath.' }
+      { src: './videos/creamy-matcha-latte.mp4', title: 'creamy matcha latte', desc: 'the softest, creamiest cup.' },
+      { src: './videos/matcha-tiramisu.mp4', title: 'matcha tiramisu', desc: 'layers of matcha and cream.' },
+      { src: './videos/jasmine-matcha-latte.mp4', title: 'jasmine matcha latte', desc: 'floral, light, a little different.' },
+      { src: './videos/matcha4.mp4', title: 'matcha #4', desc: '', optional: true },
+      { src: './videos/einspanner.mp4', title: 'einspänner', desc: 'cream on top, matcha underneath.' }
     ],
     cta: 'contact me for collaboration',
     ctaSubject: 'Collaboration Matcha avec Mai',
-    empty: 'No video yet. Drop your files in ./public/videos/ and add them to DIARY.videos.items.'
+    empty: 'No video yet. Drop your files in ./videos/ and add them to DIARY.videos.items.'
   },
 
   mediaKit: {
@@ -350,15 +350,15 @@ const DIARY = {
     { src: 'collab2.mp4', title: 'Collaboration #2', tiktok: 'https://www.tiktok.com/@mathilde.pmai/video/7710589461976861984' },
     { src: 'collab3.mp4', title: 'Collaboration #3', tiktok: 'https://www.tiktok.com/@mathilde.pmai/video/7714000802599193889' }
   ],
-  collabFolders: ['./public/collabs/', './public/videos/', './public/'],
+  collabFolders: ['./collabs/', './videos/', './'],
 
   socials: {
     title: 'find me <em>online</em>',
     eyebrow: 'social',
     lead: 'follow the diary on both.',
     items: [
-      { id: 'tk', name: 'TikTok', handle: '@mathilde.pmai', url: 'https://www.tiktok.com/@mathilde.pmai', badge: 'Voir sur TikTok ↗', photo: './public/profil/tiktok.jpg', photoBase: 'tiktok' },
-      { id: 'ig', name: 'Instagram', handle: '@mathildepmai', url: 'https://www.instagram.com/mathildepmai', badge: 'Voir sur Instagram ↗', photo: './public/profil/instagram.jpg', photoBase: 'instagram' }
+      { id: 'tk', name: 'TikTok', handle: '@mathilde.pmai', url: 'https://www.tiktok.com/@mathilde.pmai', badge: 'Voir sur TikTok ↗', photo: './profil/tiktok.jpg', photoBase: 'tiktok' },
+      { id: 'ig', name: 'Instagram', handle: '@mathildepmai', url: 'https://www.instagram.com/mathildepmai', badge: 'Voir sur Instagram ↗', photo: './profil/instagram.jpg', photoBase: 'instagram' }
     ]
   }
 };
