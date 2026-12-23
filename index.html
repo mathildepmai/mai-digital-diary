@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>mai's digital diary • paris</title>
+<meta name="description" content="Mai's digital diary: a watercolor meadow and a matcha corner.">
+<meta name="theme-color" content="#8cc7e8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2e463f;--ink2:#4b6258;--glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.8);
+  --edge:rgba(255,255,255,.88);--shadow:0 12px 40px rgba(40,90,130,.22);
+  --accent:#377ec2;--green:#6f9c5d;
+  --serif:'Cormorant Garamond','Iowan Old Style',Palatino,Georgia,serif;
+  --sans:Inter,-apple-system,'SF Pro Text',system-ui,sans-serif;
+}
+body.night{--ink:#f3f1ff;--ink2:#cfcdf0;--glass:rgba(38,42,104,.46);--glass2:rgba(58,64,136,.66);--edge:rgba(190,200,255,.38);--shadow:0 12px 40px rgba(2,2,40,.55);--accent:#9ed6ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#8cc7e8;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit}
+
+/* ---------- world: background + water + tree zones (all share one parallax transform) ---------- */
+#world{position:fixed;left:0;top:0;z-index:0;will-change:transform;transform:scale(1.05)}
+#bgimg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;transition:filter 1.6s ease;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+body.night #bgimg{filter:brightness(.36) saturate(.72) hue-rotate(14deg)}
+body.breeze:not(.night) #bgimg{filter:saturate(1.12) sepia(.2) hue-rotate(-8deg) brightness(1.03)}
+#water{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.tree{position:absolute;background:transparent;touch-action:manipulation}
+#treeL{left:0;top:17%;width:27%;height:39%}
+#treeR{left:78%;top:26%;width:22%;height:30%}
+
+/* ---------- tints, clouds, moon ---------- */
+.tint{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity 1.8s ease}
+#tintNight{background:linear-gradient(180deg,rgba(8,10,58,.6),rgba(30,20,92,.38) 60%,rgba(10,10,50,.55))}
+body.night #tintNight{opacity:1}
+#tintBreeze{background:
+  radial-gradient(ellipse at 88% 8%,rgba(255,214,140,.6),transparent 55%),
+  radial-gradient(ellipse at 15% 105%,rgba(160,218,110,.5),transparent 55%),
+  linear-gradient(rgba(255,226,150,.18),rgba(200,235,170,.14))}
+body.breeze #tintBreeze{opacity:.95}
+body.breeze.night #tintBreeze{opacity:.45}
+#clouds{position:fixed;left:-3%;top:0;width:106%;height:42vh;z-index:2;pointer-events:none;overflow:hidden;opacity:.6;transition:opacity 1.8s,filter 1.8s;will-change:transform}
+body.night #clouds{opacity:.16;filter:brightness(.5)}
+.cl-track{display:flex;width:200%;height:100%;animation:drift 170s linear infinite}
+.cl-track svg{width:50%;height:100%;flex:none}
+@keyframes drift{to{transform:translateX(-50%)}}
+#moon{position:fixed;top:12vh;right:13vw;width:clamp(44px,6vw,72px);aspect-ratio:1;border-radius:50%;z-index:3;pointer-events:none;
+  background:radial-gradient(circle at 38% 36%,#fffdf0,#f3eccb 60%,#dcd3a8);box-shadow:0 0 40px 12px rgba(255,248,210,.35),0 0 120px 40px rgba(180,190,255,.25);opacity:0;transform:scale(.8);transition:opacity 1.8s,transform 1.8s}
+body.night #moon{opacity:1;transform:scale(1)}
+#fx{position:fixed;left:0;top:0;width:100%;height:100%;z-index:4;pointer-events:none;will-change:transform}
+
+/* ---------- grass ---------- */
+.grass{position:fixed;bottom:-2px;width:min(30vw,380px);height:min(27vh,270px);z-index:5;pointer-events:none}
+#grassL{left:-1%}
+#grassR{right:-1%;transform:scaleX(-1)}
+.grass svg{width:100%;height:100%;display:block;overflow:visible}
+.blade{transform-box:fill-box;transform-origin:50% 100%;animation:sway var(--t,4.5s) ease-in-out var(--d,0s) infinite}
+@keyframes sway{0%,100%{transform:rotate(-2.6deg)}50%{transform:rotate(3.2deg)}}
+body.night .grass{filter:brightness(.45) saturate(.8)}
+.grass{transition:filter 1.6s}
+
+/* ---------- top bar ---------- */
+#top{position:fixed;left:0;right:0;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:calc(env(safe-area-inset-top,0px) + 16px) calc(env(safe-area-inset-right,0px) + 20px) 0 calc(env(safe-area-inset-left,0px) + 22px);pointer-events:none}
+.brand{font-size:13px;letter-spacing:.16em;font-weight:500;text-shadow:0 1px 14px rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.night .brand{text-shadow:0 1px 14px rgba(0,0,30,.6)}
+.back{pointer-events:auto;display:none;align-items:center;padding:0 20px;height:44px;border-radius:999px;font-size:14.5px;font-weight:500;background:var(--glass);border:1px solid var(--edge);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:var(--shadow);transition:transform .25s,background .3s}
+.back:hover{transform:translateX(-2px);background:var(--glass2)}
+body.inpage .back{display:inline-flex}body.inpage .brand{display:none}
+#top{z-index:60}
+.ctrls{display:flex;gap:10px;pointer-events:auto}
+.ibtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--edge);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:var(--shadow);transition:transform .25s,background .3s}
+.ibtn:hover{transform:translateY(-2px) scale(1.05);background:var(--glass2)}
+.ibtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:fill .4s}
+#btnMoon[aria-pressed=true] svg{fill:currentColor}
+#btnMusic[aria-pressed=true]{background:var(--glass2);box-shadow:var(--shadow),0 0 0 4px rgba(90,166,232,.3);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:var(--shadow),0 0 0 9px rgba(90,166,232,.12)}}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* ---------- hero ---------- */
+#hero{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:64px 16px calc(5vh + env(safe-area-inset-bottom,0px));pointer-events:none}
+#hero h1{font-family:'Instrument Serif',var(--serif);font-weight:400;font-size:clamp(60px,11vw,140px);line-height:.95;letter-spacing:-.01em;color:#fffdf9;pointer-events:auto;cursor:default;user-select:none;-webkit-user-select:none;touch-action:manipulation;
+  text-shadow:0 2px 6px rgba(60,90,110,.28),0 4px 34px rgba(40,70,100,.38)}
+#hero h1 em{font-style:italic;color:#9ed6ff}
+body.night #hero h1{text-shadow:0 2px 6px rgba(10,10,60,.4),0 2px 30px rgba(120,130,255,.45)}
+.sub{margin-top:clamp(10px,2vh,20px);font-weight:300;font-size:clamp(15px,1.8vw,21px);letter-spacing:.02em;color:var(--ink);text-shadow:0 1px 16px rgba(255,255,255,.75)}
+body.night .sub{text-shadow:0 1px 16px rgba(0,0,40,.6)}
+.pills{margin-top:clamp(28px,7vh,72px);display:flex;flex-wrap:wrap;justify-content:center;gap:12px 12px;max-width:min(1180px,94vw);pointer-events:none}
+.fl{animation:floaty 6.5s ease-in-out var(--d,0s) infinite;pointer-events:none}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.pill{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;
+  padding:15px 26px;border-radius:999px;font-size:14.5px;font-weight:500;letter-spacing:.02em;color:var(--ink);
+  background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.46));border:1px solid rgba(255,255,255,.95);
+  -webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+  box-shadow:0 10px 30px rgba(40,90,130,.2),inset 0 1px 0 rgba(255,255,255,.9);transition:transform .25s,background .3s,box-shadow .3s}
+body.night .pill{background:linear-gradient(180deg,rgba(80,86,170,.55),rgba(40,44,110,.45));border-color:rgba(200,208,255,.45);box-shadow:0 10px 30px rgba(2,2,40,.5),inset 0 1px 0 rgba(255,255,255,.2)}
+.pill:hover{transform:translateY(-3px) scale(1.04);background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.68));box-shadow:0 16px 38px rgba(90,166,232,.32),inset 0 1px 0 #fff}
+body.night .pill:hover{background:linear-gradient(180deg,rgba(110,116,205,.65),rgba(60,64,140,.55))}
+.pill:active{transform:scale(.97)}
+
+/* ---------- full pages ---------- */
+.page{position:fixed;inset:0;z-index:40;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s ease,visibility .6s;
+  background:
+    radial-gradient(ellipse 70% 38% at 18% 0%,rgba(255,255,255,.9),transparent 70%),
+    radial-gradient(ellipse 60% 34% at 92% 16%,rgba(255,255,255,.65),transparent 70%),
+    linear-gradient(180deg,#d3ecff 0%,#bde2fb 36%,#d6edff 70%,#eaf7ff 100%)}
+.page.open{opacity:1;visibility:visible;pointer-events:auto}
+body.night .page{background:
+    radial-gradient(ellipse 60% 45% at 12% 4%,rgba(94,120,210,.5),transparent 70%),
+    radial-gradient(ellipse 55% 45% at 90% 14%,rgba(70,110,190,.4),transparent 70%),
+    linear-gradient(170deg,#0c1240,#16206a 50%,#0d1546)}
+.skyfx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.skyfx .cloud{position:absolute;left:-45vw;border-radius:50%;background:rgba(255,255,255,.78);filter:blur(26px);animation:cdrift var(--t,100s) linear var(--d,0s) infinite}
+@keyframes cdrift{to{transform:translateX(200vw)}}
+.skyfx .st{position:absolute;width:var(--s);height:var(--s);color:#fff;opacity:.5;filter:drop-shadow(0 0 4px rgba(90,166,232,.95));animation:tw var(--t) ease-in-out var(--d) infinite}
+.skyfx .st svg{width:100%;height:100%;display:block;fill:currentColor}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.95;transform:scale(1.12)}}
+.skyfx .sheen{position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.4) 50%,transparent 60%);animation:sheen 16s ease-in-out infinite}
+@keyframes sheen{0%,100%{transform:translateX(-16%)}50%{transform:translateX(16%)}}
+.skyfx::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(to top,rgba(255,255,255,.7),rgba(255,255,255,0))}
+body.night .skyfx .cloud{background:rgba(140,160,255,.16)}
+body.night .skyfx .st{filter:drop-shadow(0 0 5px rgba(158,214,255,.9))}
+body.night .skyfx .sheen{background:linear-gradient(105deg,transparent 40%,rgba(150,175,255,.14) 50%,transparent 60%)}
+body.night .skyfx::after{background:linear-gradient(to top,rgba(110,140,255,.16),rgba(110,140,255,0))}
+.inner{position:relative;z-index:1;width:100%;min-height:100vh;max-width:1040px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 92px) 24px 80px}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin-bottom:10px}
+.page h1{font-family:'Instrument Serif',var(--serif);font-weight:400;font-size:clamp(44px,8vw,84px);line-height:1;letter-spacing:-.01em}
+.page h1 em{font-style:italic;color:#377ec2}
+body.night .page h1 em{color:#9ed6ff}
+.lead{margin-top:16px;max-width:640px;font-size:16.5px;line-height:1.65;color:var(--ink2);font-weight:300}
+.glass{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.95);border-radius:26px;box-shadow:0 10px 34px rgba(110,140,170,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+body.night .glass{background:rgba(255,255,255,.07);border-color:rgba(190,200,255,.25);box-shadow:none}
+.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.badge{padding:9px 17px;border-radius:999px;font-size:13.5px;font-weight:500;border:1px solid transparent}
+.badge.m{background:#dcefd9;border-color:#bcdcb6;color:#33582f}
+.badge.s{background:#dff0ff;border-color:#b5dcfa;color:#2a67a3}
+body.night .badge.m{background:rgba(140,200,130,.2);border-color:rgba(160,215,150,.45);color:#d2f2cb}
+body.night .badge.s{background:rgba(158,214,255,.2);border-color:rgba(158,214,255,.5);color:#d9efff}
+.sec{font-family:'Instrument Serif',var(--serif);font-weight:400;font-size:30px;line-height:1.1}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:30px 0 6px}
+.stat{padding:22px 12px;text-align:center}
+.stat b{display:block;font-family:'Instrument Serif',var(--serif);font-size:clamp(38px,6vw,56px);font-weight:400;color:#377ec2;line-height:1}
+body.night .stat b{color:#9ed6ff}
+.stat span{display:block;margin-top:8px;font-size:12.5px;line-height:1.35;color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.chip{padding:7px 15px;border-radius:999px;font-size:13px;background:rgba(158,214,255,.3);border:1px solid rgba(90,166,232,.5)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;font-weight:500;font-size:15.5px;padding:16px 28px;border-radius:999px;margin-top:22px;transition:transform .25s,box-shadow .3s}
+.btn.primary{color:#fff;background:linear-gradient(135deg,#5aa6e8,#377ec2);box-shadow:0 12px 28px rgba(55,126,194,.35)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(55,126,194,.45)}
+.btn.second{background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.95)}
+body.night .btn.second{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3)}
+.btn.second:hover{transform:translateY(-2px)}
+.sec{margin:46px 0 14px}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.collabv{display:flex;flex-direction:column;gap:12px}
+.vbox{position:relative;aspect-ratio:9/16;overflow:hidden}
+.vbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#dfeef9;display:block}
+.vbox .vmiss{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;font-size:13px;color:var(--ink2)}
+.vcta{display:flex;justify-content:center}
+.olink{align-self:center;font-size:13px;color:var(--ink2);text-decoration:none;border-bottom:1px solid rgba(55,126,194,.4);padding-bottom:1px;transition:color .2s}
+.olink:hover{color:#377ec2}
+.frame{position:relative;width:100%;max-width:380px;aspect-ratio:4/5;margin:0 auto;border-radius:190px 190px 28px 28px;overflow:hidden;background:linear-gradient(160deg,#e3f2ff,#c8e6fc);border:8px solid rgba(255,255,255,.92);box-shadow:0 0 0 1px rgba(90,166,232,.35),0 24px 60px rgba(55,126,194,.28);display:grid;place-items:center;color:#377ec2;font-family:'Instrument Serif',serif;font-size:96px}
+body.night .frame{border-color:rgba(190,215,255,.4);background:linear-gradient(160deg,#233a86,#16206a);color:#9ed6ff}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.about-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center;margin-top:34px}
+.about-wrap .glass{padding:30px 30px 26px}
+.about-wrap p{font-size:16.5px;line-height:1.75;color:var(--ink2)}
+.about-wrap p+p{margin-top:14px}
+.shead{display:flex;align-items:center;gap:16px}
+.medal{width:68px;height:68px;flex:none;border-radius:50%;overflow:hidden;position:relative;background:linear-gradient(160deg,#e3f2ff,#c8e6fc);border:3px solid #fff;box-shadow:0 6px 18px rgba(55,126,194,.28);display:grid;place-items:center}
+.medal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.medal .ic{width:30px;height:30px}
+body.night .medal{border-color:rgba(190,215,255,.5);background:linear-gradient(160deg,#233a86,#16206a)}
+.tt{align-self:flex-start;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:500;background:#dff0ff;color:#2a67a3;border:1px solid #b5dcfa}
+body.night .tt{background:rgba(158,214,255,.2);color:#d9efff;border-color:rgba(158,214,255,.5)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{padding:20px}
+.card .ic{font-size:28px;line-height:1}
+.card h3{margin-top:10px;font-family:'Instrument Serif',var(--serif);font-weight:400;font-size:27px;line-height:1.1}
+.card .tag{margin-top:5px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#377ec2;font-weight:500}
+body.night .card .tag{color:#9ed6ff}
+.card p{margin-top:8px;font-size:14px;line-height:1.55;color:var(--ink2)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:30px}
+.vcard{overflow:hidden;display:flex;flex-direction:column}
+.vcard video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#dfeee2;display:block}
+.vcard .vt{padding:14px 18px 18px}
+.vcard h3{font-family:'Instrument Serif',var(--serif);font-weight:400;font-size:25px;line-height:1.1}
+.vcard p{margin-top:5px;font-size:13.5px;line-height:1.5;color:var(--ink2)}
+.empty{margin-top:30px;padding:26px;font-size:15px;line-height:1.6;color:var(--ink2)}
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
+.scard{display:flex;flex-direction:column;gap:8px;padding:34px 30px;text-decoration:none;min-height:260px;transition:transform .3s,box-shadow .3s}
+.scard:hover{transform:translateY(-5px)}
+.scard.tk{background:linear-gradient(150deg,rgba(231,243,255,.95),rgba(205,232,255,.9))}
+.scard.ig{background:linear-gradient(150deg,rgba(214,238,255,.95),rgba(236,248,255,.9))}
+body.night .scard.tk,body.night .scard.ig{background:rgba(255,255,255,.08)}
+.scard:hover{box-shadow:0 22px 50px rgba(55,126,194,.22)}
+.scard .ic{width:52px;height:52px;fill:none;stroke:#377ec2;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.scard h2{font-family:'Instrument Serif',var(--serif);font-weight:400;font-size:clamp(38px,5vw,54px);line-height:1;margin-top:auto}
+.scard p{font-size:15px;color:var(--ink2)}
+.scard .tt{margin-top:6px}
+#toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:60;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  padding:12px 22px;border-radius:999px;background:var(--glass2);border:1px solid var(--edge);font-size:14px;white-space:nowrap;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:var(--shadow);transition:opacity .4s,transform .4s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- small screens: pills stack ---------- */
+@media (max-width:700px){
+  .brand{font-size:11px;letter-spacing:.1em}
+  .pills{flex-direction:column;align-items:center;gap:10px;margin-top:26px}
+  .fl{width:min(84vw,330px)}
+  .pill{width:100%;padding:14px 20px}
+  .stats{grid-template-columns:1fr}
+  .stat{display:flex;align-items:baseline;gap:14px;text-align:left;padding:16px 20px}
+  .stat span{margin:0}
+  .about-wrap,.sgrid,.cgrid{grid-template-columns:1fr}
+  .about-wrap{gap:26px}
+  .inner{padding:calc(env(safe-area-inset-top,0px) + 84px) 18px 60px}
+  .scard{min-height:200px}
+  #moon{right:9vw}
+}
+@media (max-height:560px) and (min-width:701px){#hero h1{font-size:56px}.pills{margin-top:18px}}
+@media (prefers-reduced-motion:reduce){
+  .fl,.cl-track,.blade,.skyfx .cloud,.skyfx .st,.skyfx .sheen,#btnMusic[aria-pressed=true]{animation:none!important}
+  *{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div id="world">
+  <img id="bgimg" src="./public/meadow/background.jpg" alt="" draggable="false">
+  <canvas id="water" aria-hidden="true"></canvas>
+  <div id="treeL" class="tree" aria-hidden="true"></div>
+  <div id="treeR" class="tree" aria-hidden="true"></div>
+</div>
+<div id="clouds" aria-hidden="true"><div class="cl-track" id="clTrack"></div></div>
+<div id="tintNight" class="tint"></div>
+<div id="tintBreeze" class="tint"></div>
+<div id="moon" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="grassL" class="grass" aria-hidden="true"></div>
+<div id="grassR" class="grass" aria-hidden="true"></div>
+
+<header id="top">
+  <button class="back" id="btnBack" aria-label="retour à l’écran du lac">← retour</button>
+  <div class="brand">mai's digital diary • paris</div>
+  <div class="ctrls">
+    <button id="btnMoon" class="ibtn" aria-label="switch to night mode" aria-pressed="false" title="day / night">
+      <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <button id="btnMusic" class="ibtn" aria-label="play music" aria-pressed="false" title="music">
+      <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="hero">
+  <h1 id="title">hi, i’m <em>mai</em></h1>
+  <p class="sub">welcome to my universe</p>
+  <nav class="pills" aria-label="diary sections">
+    <div class="fl" style="--d:0s"><button class="pill" data-page="about">about me</button></div>
+    <div class="fl" style="--d:-1.6s"><button class="pill" data-page="kit">collabs &amp; media kit</button></div>
+    <div class="fl" style="--d:-3.2s"><button class="pill" data-page="videos">matcha videos</button></div>
+    <div class="fl" style="--d:-4.8s"><button class="pill" data-page="social">social</button></div>
+  </nav>
+</main>
+
+<div id="pages"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   EDIT ME — all the text, numbers and links of the modals live here.
+   ===================================================================== */
+const DIARY = {
+  email: 'mathildepmai@gmail.com',
+
+  // Photos are auto-detected: for a base name (mai, tiktok, instagram) the page tries
+  // every folder x extension below. Drop a file in one of these folders and it appears.
+  profile: {
+    folders: ['./public/profile/', './public/profil/'],
+    exts: ['jpg', 'jpeg', 'png', 'webp', 'avif', 'heic', 'JPG', 'JPEG', 'PNG']
+  },
+
+  about: {
+    title: 'about <em>me</em>',   // <em> = blue italic word
+    photo: './public/profil/mai.jpg',   // tried first; otherwise auto-detects mai.* in the folders above
+    photoBase: 'mai',
+    photoAlt: 'Mai',
+    eyebrow: 'about',
+    text: [
+      "For as long as I can remember, I've been driven by the urge to create and to imagine new things.",
+      "Very early on, I started editing videos. It was my way of gathering the moments that matter to me and keeping a trace of my memories. That passion has grown with me, especially through my travels and every new memory I make along the way.",
+      "I grew up surrounded by Asian culture, and it turned into a real passion for Asian cuisine. Today, I bring my two passions together: I create videos and memories of the restaurants and places I try."
+    ],
+    // kind: 'm' = matcha green, 's' = sky blue
+    badges: [
+      { t: '🎬 video editing', kind: 's' },
+      { t: '🍜 asian cuisine', kind: 'm' },
+      { t: '✈️ travel', kind: 's' },
+      { t: '🍵 matcha', kind: 'm' }
+    ]
+  },
+
+  videos: {
+    title: 'matcha <em>videos</em>',
+    eyebrow: 'matcha corner',
+    lead: "Matcha is a world I'm deeply drawn to. I'm open to any collaboration that lets me discover and highlight new matcha brands, and this page is my portfolio of matcha videos.",
+    // Folders scanned for videos. Auto-listing works when the site is served over http;
+    // when you double-click index.html, the list below is used (re-scan = ask Claude, or add a line).
+    folders: ['./public/videos/', './public/video/'],
+    items: [
+      { src: './public/videos/creamy-matcha-latte.mp4', title: 'creamy matcha latte', desc: 'the softest, creamiest cup.' },
+      { src: './public/videos/matcha-tiramisu.mp4', title: 'matcha tiramisu', desc: 'layers of matcha and cream.' },
+      { src: './public/videos/jasmine-matcha-latte.mp4', title: 'jasmine matcha latte', desc: 'floral, light, a little different.' },
+      { src: './public/videos/matcha4.mp4', title: 'matcha #4', desc: '', optional: true },
+      { src: './public/videos/einspanner.mp4', title: 'einspänner', desc: 'cream on top, matcha underneath.' }
+    ],
+    cta: 'contact me for collaboration',
+    ctaSubject: 'Collaboration Matcha avec Mai',
+    empty: 'No video yet. Drop your files in ./public/videos/ and add them to DIARY.videos.items.'
+  },
+
+  mediaKit: {
+    title: 'collabs & <em>media kit</em>',
+    eyebrow: 'creator profile',
+    intro: "Paris-based content creator sharing matcha, restaurants & food, lifestyle & travel. I love working with brands that fit my diary: honest, aesthetic, and good enough to recommend twice.",
+    stats: [
+      { n: '133K+', l: 'monthly Instagram views' },
+      { n: '309K+', l: 'TikTok likes' },
+      { n: '820K+', l: 'views on my viral food video' }
+    ],
+    niches: ['matcha', 'restaurants & food', 'lifestyle & travel'],
+    cta: 'Contact Mai',
+    subject: "Collab with Mai's digital diary",
+    pastTitle: 'Collaborations passées',
+    openLabel: 'Ouvrir sur TikTok ↗'
+  },
+  // id = TikTok video id; the player and the link are built from it
+  // src = local video (auto-detected in these folders if the name below is missing); tiktok = link under the card
+  pastCollabs: [
+    { src: 'collab1.mp4', title: 'Collaboration #1', tiktok: 'https://www.tiktok.com/@mathilde.pmai/video/7716878945177636129' },
+    { src: 'collab2.mp4', title: 'Collaboration #2', tiktok: 'https://www.tiktok.com/@mathilde.pmai/video/7710589461976861984' },
+    { src: 'collab3.mp4', title: 'Collaboration #3', tiktok: 'https://www.tiktok.com/@mathilde.pmai/video/7714000802599193889' }
+  ],
+  collabFolders: ['./public/collabs/', './public/videos/', './public/'],
+
+  socials: {
+    title: 'find me <em>online</em>',
+    eyebrow: 'social',
+    lead: 'follow the diary on both.',
+    items: [
+      { id: 'tk', name: 'TikTok', handle: '@mathilde.pmai', url: 'https://www.tiktok.com/@mathilde.pmai', badge: 'Voir sur TikTok ↗', photo: './public/profil/tiktok.jpg', photoBase: 'tiktok' },
+      { id: 'ig', name: 'Instagram', handle: '@mathildepmai', url: 'https://www.instagram.com/mathildepmai', badge: 'Voir sur Instagram ↗', photo: './public/profil/instagram.jpg', photoBase: 'instagram' }
+    ]
+  }
+};
+
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const rand = (a, b) => a + Math.random() * (b - a);
+const mq = matchMedia('(prefers-reduced-motion: reduce)');
+let RM = mq.matches;
+const coarse = () => matchMedia('(max-width:700px), (pointer:coarse)').matches;
+
+const world = $('#world'), water = $('#water'), wctx = water.getContext('2d');
+const fx = $('#fx'), fctx = fx.getContext('2d'), clouds = $('#clouds');
+const IMG_R = 2688 / 1512;
+
+/* lake outline in image fractions (x, y) */
+const LAKE = [[0,.665],[.06,.655],[.18,.60],[.28,.565],[.40,.535],[.52,.532],[.62,.54],[.70,.575],[.80,.60],[.90,.625],[1,.64],
+  [1,.78],[.90,.80],[.80,.81],[.70,.835],[.60,.845],[.50,.87],[.40,.885],[.30,.86],[.20,.835],[.10,.815],[0,.81]];
+function inLake(fx_, fy_) {
+  let c = false;
+  for (let i = 0, j = LAKE.length - 1; i < LAKE.length; j = i++) {
+    const [xi, yi] = LAKE[i], [xj, yj] = LAKE[j];
+    if ((yi > fy_) !== (yj > fy_) && fx_ < (xj - xi) * (fy_ - yi) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+}
+
+/* ---------------- layout ---------------- */
+let vw, vh, W, H, Q, FQ, wLeft = 0, wTop = 0, lakePath;
+let refl = [], sparkles = [], stars = [], flies = [], petals = [];
+let oc, octx, cimg, ccw, cch;
+const CS = 6;
+let dirty = true;
+
+function layout() {
+  vw = innerWidth; vh = innerHeight;
+  let h = vh, w = h * IMG_R;
+  if (w < vw) { w = vw; h = w / IMG_R; }
+  const ax = vw / vh < 1 ? .12 : .5;
+  const ay = vw / vh > IMG_R ? .55 : .5;
+  W = w; H = h; wLeft = -(w - vw) * ax; wTop = -(h - vh) * ay;
+  world.style.width = w + 'px'; world.style.height = h + 'px';
+  world.style.left = wLeft + 'px'; world.style.top = wTop + 'px';
+  world.style.transformOrigin = (vw / 2 - wLeft) + 'px ' + (vh / 2 - wTop) + 'px';
+
+  Q = Math.min(window.devicePixelRatio || 1, 1.5);
+  if (W * Q > 2600) Q = 2600 / W;
+  water.width = Math.round(W * Q); water.height = Math.round(H * Q);
+  FQ = Math.min(window.devicePixelRatio || 1, coarse() ? 1.5 : 2);
+  fx.width = Math.round(vw * FQ); fx.height = Math.round(vh * FQ);
+
+  lakePath = new Path2D();
+  LAKE.forEach(([x, y], i) => i ? lakePath.lineTo(x * W, y * H) : lakePath.moveTo(x * W, y * H));
+  lakePath.closePath();
+
+  ccw = Math.ceil(W / CS); cch = Math.ceil(H * .38 / CS);
+  oc = document.createElement('canvas'); oc.width = ccw; oc.height = cch;
+  octx = oc.getContext('2d'); cimg = octx.createImageData(ccw, cch);
+
+  refl = [];
+  for (let i = 0; i < 6; i++) refl.push({ x: rand(0, W), y: H * rand(.58, .8), rx: W * rand(.09, .16), ry: H * rand(.025, .05), v: rand(5, 14), a: rand(.14, .26) });
+  sparkles = [];
+  while (sparkles.length < (coarse() ? 22 : 42)) {
+    const x = Math.random(), y = rand(.54, .86);
+    if (inLake(x, y)) sparkles.push({ x: x * W, y: y * H, ph: rand(0, 6.28), sp: rand(.8, 2.2) });
+  }
+  const ns = coarse() ? 70 : 130;
+  stars = Array.from({ length: ns }, () => ({ x: Math.random(), y: Math.random(), r: rand(.4, 1.4), ph: rand(0, 6.28), sp: rand(.8, 2.6) }));
+  const nf = coarse() ? 12 : 24;
+  flies = Array.from({ length: nf }, () => ({ x: Math.random(), y: rand(.58, .96), ph: [rand(0, 6.28), rand(0, 6.28), rand(0, 6.28)], sp: [rand(.2, .5), rand(.25, .6), rand(1, 2.4)], s: rand(16, 30) }));
+  initPetals();
+  dirty = true;
+}
+
+/* ---------------- petals ---------------- */
+let breeze = false, breezeAcc = 0;
+const PETAL_DAY = ['#ffffff', '#f2f9ff', '#dcefff', '#cbe6ff', '#e8f3ff'];
+const PETAL_BREEZE = ['#ffffff', '#dcefff', '#ffe9b0', '#ffe3b5', '#cbe6ff', '#e6f2b8'];
+function newPetal(o) {
+  const pal = breeze ? PETAL_BREEZE : PETAL_DAY;
+  return Object.assign({
+    x: rand(0, vw), y: rand(-20, vh), s: rand(5, 10), rot: rand(0, 6.28), vr: rand(-1.2, 1.2), flip: rand(0, 6.28), vf: rand(1.2, 3.2),
+    ph: rand(0, 6.28), vx: rand(8, 26), vy: rand(16, 34), bx: 0, by: 0, col: pal[(Math.random() * pal.length) | 0], a: rand(.65, .95), temp: false, life: 0, max: 9
+  }, o);
+}
+function initPetals() {
+  petals = [];
+  if (RM) return;
+  const n = coarse() ? 10 : 20;
+  for (let i = 0; i < n; i++) petals.push(newPetal());
+}
+function burst(x, y, n) {
+  if (RM) return;
+  for (let i = 0; i < n; i++) {
+    const ang = rand(-Math.PI * .95, -Math.PI * .05), sp = rand(60, 260);
+    petals.push(newPetal({ x: x + rand(-8, 8), y: y + rand(-4, 4), s: rand(6, 11), bx: Math.cos(ang) * sp, by: Math.sin(ang) * sp, temp: true, max: rand(5, 8), vy: rand(24, 50), a: rand(.8, 1) }));
+  }
+  if (petals.length > 260) petals.splice(0, petals.length - 260);
+}
+function updatePetals(t, dt) {
+  if (breeze) {
+    breezeAcc += dt * (coarse() ? 9 : 16);
+    while (breezeAcc >= 1) { breezeAcc--; petals.push(newPetal({ x: rand(-.1 * vw, vw), y: -12, vx: rand(18, 60), vy: rand(40, 90), temp: true, max: 14, s: rand(5, 10) })); }
+  }
+  const decay = Math.exp(-1.7 * dt);
+  for (let i = petals.length - 1; i >= 0; i--) {
+    const p = petals[i];
+    p.bx *= decay; p.by *= decay;
+    p.x += (p.vx + Math.sin(t * .9 + p.ph) * 18 + p.bx) * dt;
+    p.y += (p.vy + Math.cos(t * 1.3 + p.ph) * 6 + p.by) * dt;
+    p.rot += p.vr * dt; p.flip += p.vf * dt;
+    if (p.temp) {
+      p.life += dt;
+      if (p.life > p.max || p.y > vh + 30 || p.x > vw + 80) petals.splice(i, 1);
+    } else if (p.y > vh + 20 || p.x > vw + 40) { p.y = -14; p.x = rand(-.1 * vw, vw); }
+  }
+}
+function drawPetals() {
+  for (const p of petals) {
+    const c = Math.cos(p.flip), k = Math.max(.18, Math.abs(c));
+    let a = p.a * (.6 + .4 * Math.abs(c));
+    if (p.temp) a *= Math.min(1, (p.max - p.life) / 1.5, p.life / .15 + .2);
+    if (a <= 0) continue;
+    fctx.save();
+    fctx.translate(p.x, p.y); fctx.rotate(p.rot); fctx.scale(.62 * k, 1);
+    fctx.globalAlpha = a; fctx.fillStyle = p.col;
+    const s = p.s;
+    fctx.beginPath();
+    fctx.moveTo(0, -s);
+    fctx.bezierCurveTo(s * .95, -s * .7, s * .85, s * .5, 0, s);
+    fctx.bezierCurveTo(-s * .85, s * .5, -s * .95, -s * .7, 0, -s);
+    fctx.fill();
+    fctx.strokeStyle = 'rgba(110,180,235,.6)'; fctx.lineWidth = .8; fctx.stroke();
+    fctx.restore();
+  }
+  fctx.globalAlpha = 1;
+}
+
+/* ---------------- ripples ---------------- */
+const ripples = [];
+function addRipple(x, y, big) {
+  const k = W / 1500;
+  ripples.push({ x, y, age: 0, dur: big ? 2.4 : 1.2, maxR: (big ? 170 : 44) * k, n: big ? 3 : 1, s: big ? 1 : .55 });
+  if (ripples.length > 40) ripples.shift();
+}
+function toWorld(cx, cy) {
+  const r = world.getBoundingClientRect();
+  return { x: (cx - r.left) / r.width * W, y: (cy - r.top) / r.height * H };
+}
+
+/* ---------------- day / night ---------------- */
+let night = false, nightA = 0, T = 0;
+
+/* ---------------- water drawing ---------------- */
+let cAcc = 1;
+function drawWater(t, dt) {
+  wctx.setTransform(Q, 0, 0, Q, 0, 0);
+  wctx.clearRect(0, 0, W, H);
+  wctx.save();
+  wctx.clip(lakePath);
+  const na = nightA;
+
+  // drifting cloud reflections
+  for (const c of refl) {
+    if (!RM) { c.x += c.v * dt; if (c.x - c.rx > W) c.x = -c.rx; }
+    wctx.save();
+    wctx.translate(c.x, c.y); wctx.scale(1, c.ry / c.rx);
+    const g = wctx.createRadialGradient(0, 0, 0, 0, 0, c.rx);
+    const a = c.a * (1 - .65 * na);
+    const col = na > .5 ? '200,208,255' : '255,255,255';
+    g.addColorStop(0, 'rgba(' + col + ',' + a + ')');
+    g.addColorStop(1, 'rgba(' + col + ',0)');
+    wctx.fillStyle = g; wctx.fillRect(-c.rx, -c.rx, c.rx * 2, c.rx * 2);
+    wctx.restore();
+  }
+
+  // sunlight caustics (low-res, upscaled)
+  cAcc += dt;
+  if (cAcc >= 1 / 30 || dirty) {
+    cAcc = 0;
+    const d = cimg.data, tt = RM ? 0 : t;
+    const rr = 255 - 60 * na, gg = 252 - 50 * na;
+    let o = 0;
+    for (let j = 0; j < cch; j++) {
+      const ny = j * CS / W * 14;
+      for (let i = 0; i < ccw; i++) {
+        const nx = i * CS / W * 14;
+        const s1 = (Math.sin(nx * 1.7 + tt * .8 + Math.sin(ny * 1.3 + tt * .5) * 1.6) + Math.sin(ny * 2.3 - tt * .6 + Math.sin(nx * 1.1 - tt * .35) * 1.4)) * .5;
+        const s2 = (Math.sin(nx * 3.1 - tt * .5 + Math.sin(ny * 2.2 + tt * .7) * 1.2) + Math.sin(ny * 3.7 + tt * .45 + Math.sin(nx * 2.6 + tt * .3) * 1.1)) * .5;
+        let v1 = 1 - Math.abs(s1) * 5.5; v1 = v1 > 0 ? v1 * v1 : 0;
+        let v2 = 1 - Math.abs(s2) * 6; v2 = v2 > 0 ? v2 * v2 : 0;
+        const al = (v1 + v2 * .6) * 210;
+        d[o++] = rr; d[o++] = gg; d[o++] = 255; d[o++] = al > 255 ? 255 : al;
+      }
+    }
+    octx.putImageData(cimg, 0, 0);
+  }
+  wctx.globalAlpha = .4 * (1 - .4 * na);
+  wctx.imageSmoothingEnabled = true;
+  wctx.drawImage(oc, 0, H * .52, W, cch * CS);
+  wctx.globalAlpha = 1;
+
+  // sparkles
+  for (const s of sparkles) {
+    const a = Math.pow(Math.max(0, Math.sin((RM ? 0 : t) * s.sp + s.ph)), 6);
+    if (a < .05) continue;
+    wctx.globalAlpha = a * (.9 - .3 * na);
+    wctx.fillStyle = na > .5 ? '#dfe4ff' : '#ffffff';
+    const r = (1 + 2 * a) * (W / 1500);
+    wctx.fillRect(s.x - r * 2.2, s.y - r * .35, r * 4.4, r * .7);
+    wctx.fillRect(s.x - r * .35, s.y - r * 1.4, r * .7, r * 2.8);
+  }
+  wctx.globalAlpha = 1;
+
+  // ripples
+  for (let i = ripples.length - 1; i >= 0; i--) {
+    const r = ripples[i];
+    r.age += dt;
+    if (r.age > r.dur) { ripples.splice(i, 1); continue; }
+    const p = r.age / r.dur, R = r.maxR * (1 - Math.pow(1 - p, 2.2));
+    const fade = Math.pow(1 - p, 1.6) * r.s;
+    for (let k = 0; k < r.n; k++) {
+      const rad = R - k * r.maxR * .2;
+      if (rad <= 1) continue;
+      const af = fade * (1 - k * .25);
+      wctx.lineWidth = (2.2 - k * .5) * (W / 1500);
+      wctx.strokeStyle = 'rgba(255,255,255,' + af * .85 + ')';
+      wctx.beginPath(); wctx.ellipse(r.x, r.y, rad, rad * .38, 0, 0, 6.2832); wctx.stroke();
+      wctx.strokeStyle = 'rgba(40,100,150,' + af * .3 + ')';
+      wctx.beginPath(); wctx.ellipse(r.x, r.y + 2.2, rad, rad * .38, 0, 0, 6.2832); wctx.stroke();
+    }
+  }
+  wctx.restore();
+}
+
+/* ---------------- fx: stars, fireflies, petals ---------------- */
+const fly = document.createElement('canvas'); fly.width = fly.height = 48;
+(() => {
+  const c = fly.getContext('2d'), g = c.createRadialGradient(24, 24, 0, 24, 24, 24);
+  g.addColorStop(0, 'rgba(255,248,200,1)'); g.addColorStop(.18, 'rgba(255,214,90,.85)'); g.addColorStop(.5, 'rgba(255,190,60,.25)'); g.addColorStop(1, 'rgba(255,190,60,0)');
+  c.fillStyle = g; c.fillRect(0, 0, 48, 48);
+})();
+
+function drawFx(t, dt) {
+  fctx.setTransform(FQ, 0, 0, FQ, 0, 0);
+  fctx.clearRect(0, 0, vw, vh);
+  const na = nightA, tt = RM ? 0 : t;
+  if (na > .01) {
+    const skyB = Math.max(40, wTop + H * .3);
+    fctx.fillStyle = '#fff';
+    for (const s of stars) {
+      const tw = .45 + .55 * (.5 + .5 * Math.sin(tt * s.sp + s.ph));
+      fctx.globalAlpha = na * tw;
+      fctx.beginPath(); fctx.arc(s.x * vw, s.y * skyB, s.r, 0, 6.2832); fctx.fill();
+    }
+    for (const f of flies) {
+      const x = f.x * vw + Math.sin(tt * f.sp[0] + f.ph[0]) * 70 + Math.sin(tt * f.sp[1] * 2.1 + f.ph[2]) * 14;
+      const y = f.y * vh + Math.sin(tt * f.sp[1] + f.ph[1]) * 34;
+      const pulse = .35 + .65 * (.5 + .5 * Math.sin(tt * f.sp[2] + f.ph[2]));
+      fctx.globalAlpha = na * pulse;
+      fctx.drawImage(fly, x - f.s / 2, y - f.s / 2, f.s, f.s);
+    }
+    fctx.globalAlpha = 1;
+  }
+  if (!RM) { updatePetals(t, dt); drawPetals(); }
+}
+
+/* ---------------- parallax + main loop ---------------- */
+let mx = 0, my = 0, px = 0, py = 0;
+function applyParallax() {
+  world.style.transform = 'translate3d(' + (-px * 12).toFixed(2) + 'px,' + (-py * 7).toFixed(2) + 'px,0) scale(1.05)';
+  clouds.style.transform = 'translate3d(' + (-px * 24).toFixed(2) + 'px,' + (-py * 9).toFixed(2) + 'px,0)';
+  fx.style.transform = 'translate3d(' + (px * 16).toFixed(2) + 'px,' + (py * 9).toFixed(2) + 'px,0)';
+}
+let last = performance.now();
+function loop(now) {
+  requestAnimationFrame(loop);
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const target = night ? 1 : 0;
+  if (RM) {
+    if (nightA !== target) { nightA = target; dirty = true; }
+    if (dirty) { drawWater(0, 0); drawFx(0, 0); dirty = false; }
+    return;
+  }
+  T += dt;
+  px += (mx - px) * (1 - Math.exp(-dt * 4)); py += (my - py) * (1 - Math.exp(-dt * 4));
+  applyParallax();
+  nightA += (target - nightA) * (1 - Math.exp(-dt * 1.8));
+  if (Math.abs(nightA - target) < .003) nightA = target;
+  if (inpage) return;
+  drawWater(T, dt); drawFx(T, dt);
+  dirty = false;
+}
+
+/* ---------------- clouds + grass (generated markup) ---------------- */
+function cloudSVG(id) {
+  const puffs = [[120,95,1],[430,60,1.15],[690,120,.9],[880,70,.7],[300,170,.8],[560,200,1.05],[800,215,.75]];
+  let g = '';
+  puffs.forEach(([x, y, s]) => {
+    g += '<ellipse cx="' + x + '" cy="' + y + '" rx="' + 130 * s + '" ry="' + 24 * s + '"/>' +
+         '<ellipse cx="' + (x - 40 * s) + '" cy="' + (y - 16 * s) + '" rx="' + 70 * s + '" ry="' + 26 * s + '"/>' +
+         '<ellipse cx="' + (x + 50 * s) + '" cy="' + (y - 20 * s) + '" rx="' + 60 * s + '" ry="' + 28 * s + '"/>';
+  });
+  return '<svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="' + id + '" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="12"/></filter></defs><g filter="url(#' + id + ')" fill="#fff" opacity=".8">' + g + '</g></svg>';
+}
+$('#clTrack').innerHTML = cloudSVG('cbA') + cloudSVG('cbB');
+
+function grassSVG(seed) {
+  let s = seed; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const cols = ['#5f9a4c', '#74b05a', '#8cc66a', '#4f8a40', '#9ad17a'];
+  let out = '<svg viewBox="0 0 120 100" preserveAspectRatio="none">';
+  for (let i = 0; i < 26; i++) {
+    const x0 = r() * 105, h = 28 + r() * 62, lean = (r() - .45) * 30, w = 3 + r() * 3.2;
+    const tipX = x0 + lean, tipY = 100 - h;
+    out += '<path class="blade" style="--t:' + (3.6 + r() * 3).toFixed(2) + 's;--d:-' + (r() * 5).toFixed(2) + 's" fill="' + cols[(r() * cols.length) | 0] +
+      '" d="M' + x0.toFixed(1) + ' 101 C' + (x0 + lean * .1).toFixed(1) + ' ' + (100 - h * .5).toFixed(1) + ' ' + (tipX - lean * .25).toFixed(1) + ' ' + (tipY + h * .25).toFixed(1) + ' ' + tipX.toFixed(1) + ' ' + tipY.toFixed(1) +
+      ' C' + (tipX - lean * .1 + w * .6).toFixed(1) + ' ' + (tipY + h * .3).toFixed(1) + ' ' + (x0 + w).toFixed(1) + ' ' + (100 - h * .4).toFixed(1) + ' ' + (x0 + w * 1.5).toFixed(1) + ' 101Z"/>';
+  }
+  return out + '</svg>';
+}
+$('#grassL').innerHTML = grassSVG(7);
+$('#grassR').innerHTML = grassSVG(91);
+
+/* ---------------- toast ---------------- */
+let toastT;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* ---------------- input ---------------- */
+let lastRip = 0, lastX = -999, lastY = -999;
+addEventListener('pointermove', e => {
+  if (!RM) { mx = (e.clientX / vw - .5) * 2; my = (e.clientY / vh - .5) * 2; }
+  if (RM || inpage) return;
+  const now = performance.now();
+  if (now - lastRip < 70) return;
+  if (Math.hypot(e.clientX - lastX, e.clientY - lastY) < 22) return;
+  const p = toWorld(e.clientX, e.clientY);
+  if (!inLake(p.x / W, p.y / H)) return;
+  lastRip = now; lastX = e.clientX; lastY = e.clientY;
+  addRipple(p.x, p.y, false);
+}, { passive: true });
+addEventListener('pointerdown', e => {
+  if (inpage || RM) return;
+  if (e.target.closest && e.target.closest('.pill, .ibtn, .tree, #title')) return;
+  const p = toWorld(e.clientX, e.clientY);
+  if (!inLake(p.x / W, p.y / H)) return;
+  addRipple(p.x, p.y, true);
+  burst(e.clientX, e.clientY, coarse() ? 16 : 24);
+});
+
+/* ---------------- easter egg: 5 taps on a sakura tree ---------------- */
+let taps = 0, tapT;
+function treeTap(e) {
+  taps++; clearTimeout(tapT); tapT = setTimeout(() => taps = 0, 4000);
+  burst(e.clientX, e.clientY, 6);
+  if (taps >= 5) {
+    taps = 0; breeze = !breeze;
+    document.body.classList.toggle('breeze', breeze);
+    toast(breeze ? 'sakura & matcha breeze' : 'back to the quiet meadow 🌿');
+    if (breeze) burst(vw / 2, vh * .3, 34);
+  }
+}
+$('#treeL').addEventListener('click', treeTap);
+$('#treeR').addEventListener('click', treeTap);
+$('#title').addEventListener('click', treeTap);
+
+/* ---------------- day / night button ---------------- */
+const btnMoon = $('#btnMoon');
+btnMoon.addEventListener('click', () => {
+  night = !night;
+  document.body.classList.toggle('night', night);
+  btnMoon.setAttribute('aria-pressed', night);
+  btnMoon.setAttribute('aria-label', night ? 'switch to day mode' : 'switch to night mode');
+  document.querySelector('meta[name=theme-color]').content = night ? '#1b1a5c' : '#8cc7e8';
+  dirty = true;
+});
+
+/* ---------------- music: synthesized piano waltz (3/4) ---------------- */
+const Music = (() => {
+  let ctx = null, master, bus, timer = null, nextT = 0, bar = 0, playing = false;
+  const BEAT = .6, f = m => 440 * Math.pow(2, (m - 69) / 12);
+  // one bar each: bass, chord, melody [beatOffset, midi, beats]
+  const BARS = [
+    { b: 48, c: [60, 64, 67], m: [[0, 76, 1], [1, 79, 1], [2, 76, 1]] },
+    { b: 45, c: [60, 64, 69], m: [[0, 81, 1.5], [1.5, 79, .5], [2, 76, 1]] },
+    { b: 41, c: [60, 65, 69], m: [[0, 77, 1], [1, 81, 1], [2, 77, 1]] },
+    { b: 43, c: [59, 62, 67], m: [[0, 79, 1], [1, 74, 1], [2, 71, 1]] },
+    { b: 48, c: [60, 64, 67], m: [[0, 72, 1], [1, 76, 1], [2, 79, 1]] },
+    { b: 40, c: [59, 64, 67], m: [[0, 83, 1.5], [1.5, 81, .5], [2, 79, 1]] },
+    { b: 41, c: [60, 65, 69], m: [[0, 81, 1], [1, 77, 1], [2, 72, 1]] },
+    { b: 43, c: [59, 62, 67], m: [[0, 71, 1], [1, 74, 1], [2, 72, 1]] }
+  ];
+  function init() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    ctx = new AC();
+    master = ctx.createGain(); master.gain.value = 0;
+    const comp = ctx.createDynamicsCompressor();
+    bus = ctx.createBiquadFilter(); bus.type = 'lowpass'; bus.frequency.value = 3200;
+    const dry = ctx.createGain(); dry.gain.value = .8;
+    const wet = ctx.createGain(); wet.gain.value = .42;
+    const conv = ctx.createConvolver();
+    const len = Math.floor(ctx.sampleRate * 2.8), buf = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+    conv.buffer = buf;
+    bus.connect(dry); bus.connect(conv); conv.connect(wet);
+    dry.connect(master); wet.connect(master); master.connect(comp); comp.connect(ctx.destination);
+    return true;
+  }
+  function note(m, t, dur, vel, bright) {
+    const fr = f(m), g = ctx.createGain();
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(vel, t + .008);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    [[1, 1], [2, .38], [3, .16], [4, .07]].forEach(([k, a]) => {
+      const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = fr * k * (1 + (k > 1 ? .0004 * k * k : 0));
+      const og = ctx.createGain(); og.gain.value = a * (k > 1 ? bright : 1);
+      o.connect(og); og.connect(g); o.start(t); o.stop(t + dur + .05);
+    });
+    g.connect(bus);
+  }
+  function scheduleBar(i, t0) {
+    const d = BARS[i % BARS.length];
+    note(d.b, t0, 2.4, .24, .8);
+    [1, 2].forEach(bt => d.c.forEach((m, k) => note(m, t0 + bt * BEAT + k * .012 + Math.random() * .006, 1.1, .075, .7)));
+    d.m.forEach(([o, m, len]) => note(m, t0 + o * BEAT + Math.random() * .012, Math.max(1.3, len * BEAT * 2), .14, 1));
+  }
+  function tick() {
+    if (!ctx) return;
+    while (nextT < ctx.currentTime + 1.5) { scheduleBar(bar++, nextT); nextT += 3 * BEAT; }
+  }
+  function start() {
+    if (!ctx && !init()) return false;
+    ctx.resume();
+    playing = true;
+    const now = ctx.currentTime;
+    master.gain.cancelScheduledValues(now); master.gain.setTargetAtTime(.55, now, .4);
+    nextT = Math.max(nextT, now + .15);
+    if (!timer) timer = setInterval(tick, 300);
+    tick();
+    return true;
+  }
+  function stop() {
+    playing = false;
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    master.gain.cancelScheduledValues(now); master.gain.setTargetAtTime(0, now, .22);
+    setTimeout(() => {
+      if (playing) return;
+      clearInterval(timer); timer = null;
+      if (ctx) { ctx.close(); ctx = null; }
+      nextT = 0; bar = 0;
+    }, 1000);
+  }
+  return { start, stop, get playing() { return playing; } };
+})();
+const btnMusic = $('#btnMusic');
+btnMusic.addEventListener('click', () => {
+  let on = !Music.playing;
+  if (on) on = Music.start(); else Music.stop();
+  if (!on && !Music.playing) toast(Music.playing ? '' : 'audio is not available in this browser');
+  btnMusic.setAttribute('aria-pressed', on);
+  btnMusic.setAttribute('aria-label', on ? 'mute music' : 'play music');
+});
+
+/* ---------------- full pages ---------------- */
+const pagesEl = $('#pages'), btnBack = $('#btnBack');
+let inpage = false, opener = null, current = null;
+function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function link(cls, txt, href, ext) {
+  const a = el('a', cls, txt); a.href = href;
+  if (ext) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+  return a;
+}
+const mail = subject => 'mailto:' + DIARY.email + (subject ? '?subject=' + encodeURIComponent(subject) : '');
+function head(titleHtml, eyebrow, lead) {   // titleHtml comes from DIARY (trusted, yours)
+  const w = el('header');
+  w.append(el('p', 'eyebrow', eyebrow));
+  const h = el('h1'); h.innerHTML = titleHtml; w.append(h);
+  if (lead) w.append(el('p', 'lead', lead));
+  return w;
+}
+const ICONS = {
+  ig: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg>',
+  tk: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3v10.2a4.2 4.2 0 1 1-4.2-4.2"/><path d="M15 3c.3 2.6 1.9 4.2 4.5 4.4"/></svg>'
+};
+// probe explicit photo, then photoBase x folders x extensions; works on file://
+function findPhoto(cfg, cb) {
+  const P = DIARY.profile, tries = [];
+  if (cfg.photo) tries.push(cfg.photo);
+  if (cfg.photoBase) P.folders.forEach(f => P.exts.forEach(x => tries.push(f + cfg.photoBase + '.' + x)));
+  (function next(i) {
+    if (i >= tries.length) return;
+    const im = new Image();
+    im.onload = () => cb(tries[i]);
+    im.onerror = () => next(i + 1);
+    im.src = encodeURI(tries[i]);
+  })(0);
+}
+function fillPhoto(box, cfg) {
+  findPhoto(cfg, src => {
+    const im = document.createElement('img'); im.src = encodeURI(src); im.alt = cfg.photoAlt || ''; im.decoding = 'async';
+    box.append(im);
+  });
+}
+const builders = {
+  about() {
+    const a = DIARY.about, d = el('div');
+    d.append(head(a.title, a.eyebrow || 'about'));
+    const w = el('div', 'about-wrap');
+    const fr = el('div', 'frame', 'm'); fr.setAttribute('role', 'img'); fr.setAttribute('aria-label', a.photoAlt || 'Mai');
+    fillPhoto(fr, a);
+    const card = el('div', 'glass');
+    a.text.forEach(t => card.append(el('p', null, t)));
+    w.append(fr, card);
+    d.append(w);
+    const b = el('div', 'badges');
+    a.badges.forEach(x => b.append(el('span', 'badge ' + x.kind, x.t)));
+    d.append(b);
+    return d;
+  },
+  kit() {
+    const k = DIARY.mediaKit, d = el('div');
+    d.append(head(k.title, k.eyebrow, k.intro));
+    const st = el('div', 'stats');
+    k.stats.forEach(s => { const c = el('div', 'glass stat'); c.append(el('b', null, s.n), el('span', null, s.l)); st.append(c); });
+    d.append(st);
+    const ch = el('div', 'chips'); k.niches.forEach(n => ch.append(el('span', 'chip', n))); d.append(ch);
+    d.append(link('btn primary', k.cta, mail(k.subject)));
+    d.append(el('h2', 'sec', k.pastTitle));
+    const cg = el('div', 'cgrid');
+    DIARY.pastCollabs.forEach(c => {
+      const w = el('div', 'collabv'), box = el('div', 'glass vbox'), v = document.createElement('video');
+      v.controls = true; v.setAttribute('playsinline', ''); v.preload = 'metadata'; v.title = c.title;
+      box.append(v);
+      // try each folder in order; first that loads wins
+      const cand = DIARY.collabFolders.map(f => f + c.src);
+      (function next(i) {
+        if (i >= cand.length) { box.append(el('div', 'vmiss', c.src + ' not found')); v.remove(); return; }
+        v.onerror = () => next(i + 1);
+        v.src = encodeURI(cand[i]) + '#t=0.1';
+      })(0);
+      w.append(box, link('olink', k.openLabel, c.tiktok, true));
+      cg.append(w);
+    });
+    d.append(cg);
+    return d;
+  },
+  videos() {
+    const v = DIARY.videos, d = el('div');
+    d.append(head(v.title, v.eyebrow, v.lead));
+    const cta = el('div', 'vcta'); cta.append(link('btn primary cta-primary', v.cta, mail(v.ctaSubject))); d.append(cta);
+    const grid = el('div', 'vgrid');
+    const empty = el('div', 'glass empty', v.empty);
+    d.append(grid);
+    const seen = new Set();
+    const add = it => {
+      if (seen.has(it.src) || /\/collab\d*\.[a-z0-9]+$/i.test(it.src)) return; seen.add(it.src);
+      empty.remove();
+      const c = el('article', 'glass vcard'), vid = document.createElement('video');
+      vid.controls = true; vid.setAttribute('playsinline', ''); vid.preload = 'metadata'; vid.muted = false;
+      vid.src = encodeURI(it.src) + '#t=0.1';
+      const t = el('div', 'vt'); t.append(el('h3', null, it.title), it.desc ? el('p', null, it.desc) : el('span'));
+      c.append(vid, t); grid.append(c);
+      if (it.optional) vid.addEventListener('error', () => c.remove(), { once: true });
+    };
+    v.items.forEach(add);
+    if (!seen.size) d.append(empty);
+    if (/^https?:/.test(location.protocol)) v.folders.forEach(f => fetch(f).then(r => r.ok ? r.text() : '').then(html => {
+      [...html.matchAll(/href="([^"?#]+\.(?:mp4|mov|m4v|webm))"/gi)].forEach(m => {
+        const name = decodeURIComponent(m[1].split('/').pop());
+        add({ src: f.replace(/\/?$/, '/') + name, title: name.replace(/\.[^.]+$/, ''), desc: '' });
+      });
+    }).catch(() => {}));
+    return d;
+  },
+  social() {
+    const s = DIARY.socials, d = el('div');
+    d.append(head(s.title, s.eyebrow, s.lead));
+    const g = el('div', 'sgrid');
+    s.items.forEach(i => {
+      const a = link('glass scard ' + i.id, '', i.url, true);
+      const h = el('div', 'shead'), m = el('div', 'medal');
+      m.insertAdjacentHTML('beforeend', ICONS[i.id] || '');
+      fillPhoto(m, i);
+      const n = el('div'); n.append(el('h2', null, i.name), el('p', null, i.handle));
+      h.append(m, n);
+      a.append(h, el('span', 'tt', i.badge));
+      g.append(a);
+    });
+    d.append(g);
+    return d;
+  }
+};
+function skyfx() {
+  const d = el('div', 'skyfx'); d.setAttribute('aria-hidden', 'true');
+  [[8, 420, 90, 100, -10], [30, 520, 110, 130, -70], [52, 360, 80, 90, -40], [70, 600, 120, 150, -120]].forEach(([top, w, h, t, dl]) => {
+    const c = el('div', 'cloud'); c.style.cssText = 'top:' + top + '%;width:' + w + 'px;height:' + h + 'px;--t:' + t + 's;--d:' + dl + 's'; d.append(c);
+  });
+  d.append(el('div', 'sheen'));
+  for (let i = 0; i < 26; i++) {
+    const st = el('span', 'st'); st.style.cssText = 'left:' + (Math.random() * 98).toFixed(1) + '%;top:' + (Math.random() * 92).toFixed(1) + '%;--s:' + (7 + Math.random() * 12).toFixed(0) + 'px;--t:' + (2.8 + Math.random() * 3.6).toFixed(1) + 's;--d:-' + (Math.random() * 6).toFixed(1) + 's';
+    st.innerHTML = '<svg viewBox="0 0 10 10"><path d="M5 0 6 4 10 5 6 6 5 10 4 6 0 5 4 4z"/></svg>'; d.append(st);
+  }
+  return d;
+}
+const pageEls = {};
+Object.keys(builders).forEach(k => {
+  const p = el('section', 'page'); p.id = 'page-' + k; p.tabIndex = -1; p.setAttribute('aria-hidden', 'true');
+  const inner = el('div', 'inner'); inner.append(builders[k]()); p.append(skyfx(), inner);
+  pagesEl.append(p); pageEls[k] = p;
+});
+function showPage(key) {
+  if (current === key) return;
+  if (current) { pageEls[current].classList.remove('open'); pageEls[current].setAttribute('aria-hidden', 'true'); pageEls[current].querySelectorAll('video').forEach(v => v.pause()); pageEls[current].querySelectorAll('iframe').forEach(f => f.src = 'about:blank'); }
+  current = key;
+  inpage = !!key;
+  document.body.classList.toggle('inpage', inpage);
+  if (key) {
+    const p = pageEls[key]; p.scrollTop = 0;
+    p.querySelectorAll('iframe[data-src]').forEach(f => f.src = f.dataset.src);
+    p.classList.add('open'); p.setAttribute('aria-hidden', 'false');
+    setTimeout(() => p.focus({ preventScroll: true }), 60);
+  } else {
+    dirty = true;
+    if (opener) opener.focus({ preventScroll: true });
+  }
+}
+function route() { const k = location.hash.slice(1); showPage(pageEls[k] ? k : null); }
+document.querySelectorAll('[data-page]').forEach(b => b.addEventListener('click', () => { opener = b; location.hash = b.dataset.page; }));
+btnBack.addEventListener('click', () => { location.hash = ''; if (history.replaceState) history.replaceState(null, '', location.pathname + location.search); route(); });
+addEventListener('hashchange', route);
+addEventListener('keydown', e => { if (e.key === 'Escape' && inpage) btnBack.click(); });
+
+/* ---------------- boot ---------------- */
+const onMQ = e => { RM = e.matches; if (RM) { mx = my = px = py = 0; applyParallax(); } initPetals(); dirty = true; };
+mq.addEventListener ? mq.addEventListener('change', onMQ) : mq.addListener(onMQ);
+let rt;
+addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
+layout();
+route();
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
